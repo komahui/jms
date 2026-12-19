@@ -1,0 +1,819 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Just My Socks 购买及 Shadowrocket 导入教程</title>
+
+  <meta
+    name="description"
+    content="Just My Socks 注册、购买、付款、获取订阅地址以及导入 Shadowrocket 的完整图文教程。"
+  >
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "PingFang SC",
+        "Microsoft YaHei",
+        "Helvetica Neue",
+        Arial,
+        sans-serif;
+      background: #f5f6f8;
+      color: #1f2937;
+      line-height: 1.65;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(760px, calc(100% - 28px));
+      margin: 0 auto;
+    }
+
+    /* 顶部 */
+
+    .hero {
+      padding: 38px 0 32px;
+      background: linear-gradient(
+        135deg,
+        #154d7c 0%,
+        #246ead 100%
+      );
+      color: white;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 10px;
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      font-size: 12px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-size: 29px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 10px 0 0;
+      color: rgba(255,255,255,.9);
+      font-size: 15px;
+    }
+
+    .hero-info {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .hero-info span {
+      padding: 5px 10px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.12);
+      font-size: 12px;
+    }
+
+    /* 主内容 */
+
+    main {
+      padding: 22px 0 44px;
+    }
+
+    .card {
+      margin-bottom: 15px;
+      padding: 17px;
+      border: 1px solid #e7e9ed;
+      border-radius: 14px;
+      background: white;
+      box-shadow: 0 5px 18px rgba(0,0,0,.035);
+    }
+
+    /* 前置说明 */
+
+    .notice-box {
+      margin-bottom: 18px;
+      padding: 16px 18px;
+      border: 1px solid #f2c46d;
+      border-left: 5px solid #e7a320;
+      border-radius: 12px;
+      background: #fff9e8;
+      color: #59471f;
+      box-shadow: 0 5px 18px rgba(0,0,0,.03);
+    }
+
+    .notice-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 8px;
+      font-size: 17px;
+      font-weight: 700;
+      color: #8a5a00;
+    }
+
+    .notice-box ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .notice-box li {
+      margin: 6px 0;
+      font-size: 14px;
+    }
+
+    /* 快速信息 */
+
+    .quick-info {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .quick-item {
+      padding: 13px 10px;
+      border: 1px solid #e6eaf0;
+      border-radius: 12px;
+      background: white;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(0,0,0,.025);
+    }
+
+    .quick-item strong {
+      display: block;
+      margin-bottom: 3px;
+      color: #174f7e;
+      font-size: 14px;
+    }
+
+    .quick-item span {
+      color: #67707b;
+      font-size: 12px;
+    }
+
+    /* 目录 */
+
+    .toc h2 {
+      margin: 0 0 10px;
+      font-size: 19px;
+    }
+
+    .toc-list {
+      display: grid;
+      gap: 7px;
+    }
+
+    .toc-list a {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: #f6f8fb;
+      color: #245f94;
+      font-size: 14px;
+    }
+
+    .toc-list a:hover {
+      background: #edf4fb;
+    }
+
+    /* 分区 */
+
+    .section {
+      padding-top: 8px;
+      margin-top: 16px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .section-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      flex: 0 0 auto;
+      border-radius: 8px;
+      background: #1f6197;
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .section-heading h2 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    /* 步骤 */
+
+    .step-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .step-badge {
+      flex: 0 0 auto;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #eaf3fb;
+      color: #216292;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .step h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .step p {
+      margin: 7px 0 14px;
+      color: #525a65;
+      font-size: 14px;
+    }
+
+    .tutorial-image {
+      width: min(100%, 450px);
+      margin: 0 auto;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      background: #f9fafb;
+    }
+
+    .tip {
+      width: min(100%, 520px);
+      margin: 12px auto 0;
+      padding: 10px 12px;
+      border-left: 3px solid #e3a629;
+      border-radius: 7px;
+      background: #fff8e7;
+      color: #5d4b1f;
+      font-size: 13px;
+    }
+
+    /* FAQ */
+
+    .faq h3 {
+      margin: 0 0 6px;
+      font-size: 17px;
+    }
+
+    .faq p {
+      margin: 0;
+      color: #555f6b;
+      font-size: 14px;
+    }
+
+    /* 页脚 */
+
+    footer {
+      padding: 24px 0 30px;
+      border-top: 1px solid #e5e7eb;
+      background: white;
+      color: #8a929d;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    /* 手机 */
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(100% - 20px, 760px);
+      }
+
+      .hero {
+        padding: 30px 0 26px;
+      }
+
+      .hero h1 {
+        font-size: 24px;
+      }
+
+      .hero p {
+        font-size: 14px;
+      }
+
+      .card {
+        padding: 13px;
+        border-radius: 12px;
+      }
+
+      .notice-box {
+        padding: 14px;
+      }
+
+      .notice-title {
+        font-size: 16px;
+      }
+
+      .notice-box li {
+        font-size: 13px;
+      }
+
+      .quick-info {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .section-heading h2 {
+        font-size: 20px;
+      }
+
+      .step h3 {
+        font-size: 17px;
+      }
+
+      .step p {
+        font-size: 13px;
+      }
+
+      .tutorial-image {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="hero">
+  <div class="container">
+
+    <span class="hero-badge">
+      新手图文教程
+    </span>
+
+    <h1>
+      Just My Socks 购买及 Shadowrocket 导入教程
+    </h1>
+
+    <p>
+      从注册账号、选择套餐、完成付款，到复制订阅地址并导入 Shadowrocket，
+      按照下面步骤操作即可。
+    </p>
+
+    <div class="hero-info">
+      <span>适合新手</span>
+      <span>手机直接操作</span>
+      <span>约 5～10 分钟</span>
+    </div>
+
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- 显眼说明 -->
+
+  <div class="notice-box">
+    <div class="notice-title">
+      ⚠️ 使用前请先看
+    </div>
+
+    <ul>
+      <li>
+        本梯子由国外知名服务商提供，网络质量好，线路稳定，速度够用。
+      </li>
+
+      <li>
+        和其他梯子比较，使用省心，不必但心跑路等问题。
+      </li>
+
+      <li>
+        可以作为主要梯子，如果已经有其他梯子，建议作为备用，防止以后失去网络自由
+      </li>
+      <li>
+        使用过程中遇到任何问题，联系邮箱：komaizumihui@gmail.com 
+      </li>
+    </ul>
+  </div>
+
+  <!-- 快速信息 -->
+
+  <div class="quick-info">
+
+    <div class="quick-item">
+      <strong>支持设备</strong>
+      <span>iPhone / iPad</span>
+    </div>
+
+    <div class="quick-item">
+      <strong>所需软件</strong>
+      <span>Shadowrocket</span>
+    </div>
+
+    <div class="quick-item">
+      <strong>预计耗时</strong>
+      <span>5～10 分钟</span>
+    </div>
+
+  </div>
+
+  <!-- 目录 -->
+
+  <nav class="toc card">
+
+    <h2>教程目录</h2>
+
+    <div class="toc-list">
+      <a href="#register">01 · 注册 Just My Socks</a>
+      <a href="#buy">02 · 购买套餐并付款</a>
+      <a href="#subscription">03 · 获取订阅地址</a>
+      <a href="#shadowrocket">04 · 导入 Shadowrocket</a>
+      <a href="#faq">05 · 常见问题</a>
+    </div>
+
+  </nav>
+
+  <!-- 注册 -->
+
+  <section class="section" id="register">
+
+    <div class="section-heading">
+      <span class="section-number">1</span>
+      <h2>注册 Just My Socks</h2>
+    </div>
+
+    <article class="step card">
+      <div class="step-head">
+        <span class="step-badge">步骤 1</span>
+        <h3>点击注册</h3>
+      </div>
+
+      <p>
+        浏览器打开网址：<span style="color: red;">https://justmysocks6.net/members/aff.php?aff=3232&language=chinese</span>，进入 Just My Socks 页面后，点击顶部的“注册”进入账号注册页面。
+      </p>
+
+      <img
+        class="tutorial-image"
+        src="images/1.jpg"
+        alt="Just My Socks 点击注册"
+        loading="lazy"
+      >
+    </article>
+
+    <article class="step card">
+      <div class="step-head">
+        <span class="step-badge">步骤 2</span>
+        <h3>填写注册信息</h3>
+      </div>
+
+      <p>
+        填写自己的邮箱地址，国家选择 China，State 可以填写 China，
+        然后设置密码并完成注册。
+      </p>
+
+      <img
+        class="tutorial-image"
+        src="images/2.jpg"
+        alt="Just My Socks 填写注册信息"
+        loading="lazy"
+      >
+    </article>
+
+  </section>
+
+  <!-- 购买 -->
+
+  <section class="section" id="buy">
+
+    <div class="section-heading">
+      <span class="section-number">2</span>
+      <h2>购买套餐并完成付款</h2>
+    </div>
+
+    <article class="step card">
+      <div class="step-head">
+        <span class="step-badge">步骤 3</span>
+        <h3>建立新订单</h3>
+      </div>
+
+      <p>
+        注册并进入客户中心以后，在“您目前可用的产品与服务”区域点击“立即建立订单”。
+      </p>
+
+      <img
+        class="tutorial-image"
+        src="images/3.jpg"
+        alt="建立 Just My Socks 新订单"
+        loading="lazy"
+      >
+    </article>
+
+    <article class="step card">
+      <div class="step-head">
+        <span class="step-badge">步骤 4</span>
+        <h3>选择套餐</h3>
+      </div>
+
+      <p>
+        根据自己的流量和设备需求选择套餐。
+        图中示例选择的是 Just My Socks LA 500。
+      </p>
+
+      <img
+        class="tutorial-image"
+        src="images/4.jpg"
+        alt="Just My Socks LA 500 套餐"
+        loading="lazy"
+      >
+
+      <div class="tip">
+        图中套餐信息仅作为示例，具体价格、流量、速度和设备数量请以购买页面实时显示为准。
+      </div>
+    </article>
+
+    <article class="step card">
+      <div class="step-head">
+        <span class="step-badge">步骤 5</span>
+        <h3>选择付款周期</h3>
+      </div>
+
+      <p>
+        选择月付、季付、半年付或年付，然后点击“继续”。
+      </p>
+
+      <img
+        class="tutorial-image"
+        src="images/5.jpg"
+        alt="选择 Just My Socks 付款周期"
+        loading="lazy"
+      >
+    </article>
+
+    <article class="step card">
+      <div class="step-head">
+        <span class="step-badge">步骤 6</span>
+        <h3>确认购物车</h3>
+      </div>
+
+      <p>
+        确认套餐和金额无误后，点击 Checkout 进入结账页面。
+      </p>
+
+      <img
+        class="tutorial-image"
+        src="images/6.jpg"
+        alt="Just My Socks 购物车 Checkout"
+        loading="lazy"
+      >
+    </article>
+
+    <article class="step card">
+      <div class="step-head">
+        <span class="step-badge">步骤 7</span>
+        <h3>选择支付方式</h3>
+      </div>
+
+      <p>
+        选择页面提供的付款方式，勾选同意服务条款，
+        然后点击“完成订购”。
+      </p>
+
+      <img
+        class="tutorial-image"
+        src="images/7.jpg"
+        alt="Just My Socks 支付页面"
+        loading="lazy"
+      >
+    </article>
+
+    <article class="step card">
+      <div class="step-head">
+        <span class="step-badge">步骤 8</span>
+        <h3>确认付款完成</h3>
+      </div>
+
+      <p>
+        支付成功后会进入订单确认页面。
+        点击 Continue To Client Area 返回客户中心。
+      </p>
+
+      <img
+        class="tutorial-image"
+        src="images/8.jpg"
+        alt="Just My Socks 订单确认"
+        loading="lazy"
+      >
+    </article>
+
+  </section>
+
+  <!-- 订阅 -->
+
+  <section class="section" id="subscription">
+
+    <div class="section-heading">
+      <span class="section-number">3</span>
+      <h2>获取订阅地址</h2>
+    </div>
+
+    <article class="step card">
+      <div class="step-head">
+        <span class="step-badge">步骤 9</span>
+        <h3>进入已购买服务</h3>
+      </div>
+
+      <p>
+        返回客户中心后，点击已经购买的 Just My Socks 服务。
+      </p>
+
+      <img
+        class="tutorial-image"
+        src="images/9.jpg"
+        alt="进入 Just My Socks 已购买服务"
+        loading="lazy"
+      >
+    </article>
+
+    <article class="step card">
+      <div class="step-head">
+        <span class="step-badge">步骤 10</span>
+        <h3>复制订阅地址</h3>
+      </div>
+
+      <p>
+        进入 Service Configuration 后点击 Subscription，
+        找到 Standard subscription，并点击 Copy。
+      </p>
+
+      <img
+        class="tutorial-image"
+        src="images/10.jpg"
+        alt="复制 Just My Socks 订阅地址"
+        loading="lazy"
+      >
+
+      <div class="tip">
+        订阅地址属于个人配置，请勿随意公开或发送给其他人。
+      </div>
+    </article>
+
+  </section>
+
+  <!-- Shadowrocket -->
+
+  <section class="section" id="shadowrocket">
+
+    <div class="section-heading">
+      <span class="section-number">4</span>
+      <h2>导入 Shadowrocket</h2>
+    </div>
+
+    <article class="step card">
+      <div class="step-head">
+        <span class="step-badge">步骤 11</span>
+        <h3>点击右上角“+”</h3>
+      </div>
+
+      <p>
+        打开 Shadowrocket，在首页点击右上角“+”添加订阅。
+      </p>
+
+      <img
+        class="tutorial-image"
+        src="images/11.jpg"
+        alt="Shadowrocket 点击加号"
+        loading="lazy"
+      >
+    </article>
+
+    <article class="step card">
+      <div class="step-head">
+        <span class="step-badge">步骤 12</span>
+        <h3>添加订阅地址</h3>
+      </div>
+
+      <p>
+        类型选择 Subscribe，将复制的订阅地址粘贴到 URL 栏，
+        然后点击右上角“保存”。
+      </p>
+
+      <img
+        class="tutorial-image"
+        src="images/12.png"
+        alt="Shadowrocket 添加 Subscribe 订阅"
+        loading="lazy"
+      >
+    </article>
+
+    <article class="step card">
+      <div class="step-head">
+        <span class="step-badge">步骤 13</span>
+        <h3>更新订阅并测试节点</h3>
+      </div>
+
+      <p>
+        保存后返回首页，点击订阅右侧的刷新按钮更新节点，
+        然后进行连通性测试。
+      </p>
+
+      <p>
+        通常延迟数字越小，代表当前网络环境下响应越快。
+        选择可正常连接的节点后，打开顶部开关即可。
+      </p>
+
+      <img
+        class="tutorial-image"
+        src="images/13.png"
+        alt="Shadowrocket 更新订阅及节点测速"
+        loading="lazy"
+      >
+    </article>
+
+  </section>
+
+  <!-- FAQ -->
+
+  <section class="section" id="faq">
+
+    <div class="section-heading">
+      <span class="section-number">5</span>
+      <h2>常见问题</h2>
+    </div>
+
+    <article class="faq card">
+      <h3>订阅添加后没有节点怎么办？</h3>
+      <p>
+        检查 URL 是否复制完整，然后点击订阅旁边的刷新按钮重新更新。
+      </p>
+    </article>
+
+    <article class="faq card">
+      <h3>测速显示超时怎么办？</h3>
+      <p>
+        可以重新更新订阅并再次测试。如果只有部分节点超时，
+        可直接选择其他正常节点。
+      </p>
+    </article>
+
+    <article class="faq card">
+      <h3>应该选择哪个节点？</h3>
+      <p>
+        一般优先选择能够正常连接并且延迟较低的节点。
+        实际速度还会受到本地网络环境影响。
+      </p>
+    </article>
+
+    <article class="faq card">
+      <h3>换手机以后怎么办？</h3>
+      <p>
+        在新设备上重新添加订阅地址即可重新获取节点配置。
+      </p>
+    </article>
+
+    <article class="faq card">
+      <h3>订阅地址可以发给别人吗？</h3>
+      <p>
+        不建议。订阅地址属于个人服务配置，应避免公开泄露。
+      </p>
+    </article>
+
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    本教程仅介绍基础操作流程，具体价格、套餐及功能请以服务提供方页面实时信息为准。
+  </div>
+</footer>
+
+</body>
+</html>
+```
